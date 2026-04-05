@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>미입력 제안서 - 노페일디자인</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --main:#AE20D2;
+  --sub1:#E7A5F7;
+  --sub2:#E8E8E8;
+  --bg:#000000;
+  --fg:#FFFFFF;
+  --muted:rgba(255,255,255,.55);
+  --card:rgba(255,255,255,.04);
+  --border:rgba(255,255,255,.08);
+  --container:1100px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;
+  background:var(--bg);color:var(--fg);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+
+/* ── 공통 ── */
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+.section{padding:120px 0}
+.section + .section{border-top:1px solid var(--border)}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--main);font-weight:600;margin-bottom:12px;text-align:center}
+.section-title{font-size:38px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:16px;text-align:center}
+.section-sub{font-size:16px;color:var(--muted);max-width:600px;margin-bottom:48px;text-align:center;margin-left:auto;margin-right:auto}
+
+/* ── 블러인 + 슬라이드업 애니메이션 ── */
+.anim{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity 1.3s ease,transform 1.3s ease,filter 1.3s ease}
+.anim.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+.anim-d1{transition-delay:0s}
+.anim-d2{transition-delay:.15s}
+.anim-d3{transition-delay:.3s}
+.anim-d4{transition-delay:.45s}
+.anim-d5{transition-delay:.6s}
+
+/* ── 히어로 ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  background:var(--bg);
+}
+.hero-tag{
+  display:inline-block;font-size:12px;padding:6px 20px;
+  border:1px solid rgba(174,32,210,.4);border-radius:999px;
+  color:var(--sub1);font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.hero h1{font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+.hero h1 span{color:var(--main)}
+.hero .muted{color:var(--muted);font-size:15px}
+.hero .cta{
+  margin-top:36px;display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;
+  background:var(--main);color:#fff;transition:all .2s;
+}
+.hero .cta:hover{opacity:.9;transform:translateY(-2px)}
+
+/* ── CEO ── */
+.ceo-grid{display:grid;grid-template-columns:320px 1fr;gap:0;align-items:stretch;min-height:480px}
+.ceo-photo{
+  position:relative;
+  background:url("https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/fe2eb548af41e.png") center top/contain no-repeat;
+  background-color:#000;
+  border-radius:16px 0 0 16px;
+}
+.ceo-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 83.61%, #000 100%);
+  border-radius:16px 0 0 16px;
+}
+.ceo-text{padding:48px 48px 48px 32px;display:flex;flex-direction:column;justify-content:center}
+.ceo-text p{color:var(--sub2);font-size:16px;margin-bottom:14px}
+.ceo-text strong{color:#fff}
+.ceo-credit{margin-top:20px;font-size:18px;font-weight:600;color:#fff;border-top:1px solid var(--border);padding-top:16px}
+
+/* ── 카드 그리드 (개선방안/문제점) ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:32px;position:relative;overflow:hidden;transition:all .25s;
+}
+
+.card:hover{border-color:rgba(174,32,210,.3);transform:translateY(-4px)}
+.card .num{font-size:42px;font-weight:900;color:rgba(174,32,210,.15);line-height:1;margin-bottom:8px}
+.card h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.card .card-sub{font-size:13px;color:var(--sub1);margin-bottom:14px}
+.card p{font-size:14px;color:var(--sub2);line-height:1.7}
+.card ul{list-style:none;margin-top:12px}
+.card li{position:relative;padding-left:20px;margin-bottom:8px;font-size:14px;color:var(--sub2);line-height:1.6}
+.card li::before{content:'→';position:absolute;left:0;color:var(--main);font-size:13px}
+
+/* ── 사이트맵 (GNB 프리뷰) ── */
+.sm-preview{margin:48px 0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+
+/* 데스크탑 GNB 바 */
+.sm-gnb{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.03)}
+.sm-logo{font-size:15px;font-weight:700;color:#fff;letter-spacing:.5px}
+.sm-nav{display:flex;align-items:center;gap:28px}
+.sm-nav-item{font-size:13px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.02em;cursor:pointer;padding:4px 0;position:relative;transition:color .3s}
+.sm-nav-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--main);transition:width .3s}
+.sm-nav-item:hover,.sm-nav-item.sm-active{color:#fff}
+.sm-nav-item:hover::after,.sm-nav-item.sm-active::after{width:100%}
+.sm-nav-group{position:relative}
+.sm-dropdown{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(6px);opacity:0;visibility:hidden;transition:all .3s;z-index:10;padding-top:8px}
+.sm-nav-group:hover .sm-dropdown{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sm-dropdown-box{background:rgba(30,30,30,.97);border:1px solid var(--border);border-radius:12px;padding:10px 8px;min-width:180px;display:flex;flex-direction:column;gap:2px}
+.sm-dropdown-box::before{content:'';position:absolute;top:2px;left:50%;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:rgba(30,30,30,.97);border-left:1px solid var(--border);border-top:1px solid var(--border);border-radius:2px 0 0 0}
+.sm-dropdown-link{font-size:13px;font-weight:500;color:rgba(255,255,255,.6);padding:8px 14px;border-radius:8px;transition:all .2s;cursor:default;display:flex;align-items:center;gap:6px}
+.sm-dropdown-link::before{content:'';display:inline-block;width:0;height:14px;border-radius:2px;background:var(--main);transition:width .2s}
+.sm-dropdown-link:hover{background:rgba(174,32,210,.08);color:var(--sub1)}
+.sm-dropdown-link:hover::before{width:3px}
+
+/* 데스크탑 콘텐츠 영역 (메인 페이지 미리보기) */
+.sm-body{padding:60px 40px;text-align:center;min-height:200px}
+.sm-body-title{font-size:24px;font-weight:700;color:#fff;margin-bottom:8px}
+.sm-body-sub{font-size:14px;color:var(--muted)}
+
+/* 햄버거 + 모바일 풀스크린 메뉴 */
+.sm-hamburger{display:none;background:transparent;border:none;cursor:pointer;padding:4px}
+.sm-hamburger svg rect{fill:#fff}
+.sm-fullmenu{display:none;width:100%;background:rgba(0,0,0,.97);z-index:20;flex-direction:column;padding:24px}
+.sm-fullmenu.sm-open{display:flex}
+.sm-preview.sm-menu-open .sm-gnb{position:relative;z-index:21}
+.sm-preview.sm-menu-open .sm-body{display:none}
+.sm-fm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.sm-fm-title{font-size:20px;font-weight:800;color:#fff;letter-spacing:1px}
+.sm-fm-close{background:transparent;border:none;cursor:pointer;padding:4px}
+.sm-fm-close svg line{stroke:#fff}
+.sm-acc-item{border-bottom:1px solid rgba(255,255,255,.06)}
+.sm-acc-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 0;background:transparent;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#fff}
+.sm-acc-btn svg{transition:transform .3s}
+.sm-acc-item.sm-open .sm-acc-btn svg{transform:rotate(180deg)}
+.sm-acc-sub{display:none;padding:0 0 10px;list-style:none;margin:0}
+.sm-acc-item.sm-open .sm-acc-sub{display:block}
+.sm-acc-sub li{padding:8px 0 8px 16px;font-size:14px;color:rgba(255,255,255,.6)}
+.sm-acc-link{display:block;padding:14px 0;font-size:15px;font-weight:600;color:#fff;text-decoration:none}
+
+/* 페이지 수 뱃지 */
+.sm-badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--main);color:var(--sub1);margin-left:12px;font-weight:600}
+
+.sm-body-mobile{display:none}
+
+@media(max-width:768px){
+  .sm-nav{display:none}
+  .sm-hamburger{display:flex}
+  .sm-preview{position:relative}
+  .sm-body-desktop{display:none}
+  .sm-body-mobile{display:block}
+}
+
+/* ── 기획의도 ── */
+.intent-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:36px;margin-bottom:24px;position:relative;overflow:hidden;
+}
+
+.intent-q{font-size:15px;font-weight:600;color:var(--fg);margin-bottom:10px}
+.intent-a{font-size:14px;color:var(--sub2);line-height:1.8;margin-bottom:16px}
+.intent-benefits{
+  background:rgba(174,32,210,.06);border:1px solid var(--main);
+  padding:16px 20px;border-radius:15px;
+}
+.intent-benefits li{font-size:13px;color:var(--sub2);margin-bottom:6px;padding-left:20px;position:relative;list-style:none}
+.intent-benefits li::before{content:'✓';position:absolute;left:0;color:var(--main);font-weight:700}
+
+/* ── 기대효과 ── */
+.outcome-card{
+  display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:36px;margin-bottom:24px;position:relative;overflow:hidden;
+}
+
+.outcome-metric{font-size:40px;font-weight:800;color:var(--main);margin-bottom:6px}
+.outcome-label{font-size:18px;font-weight:700;margin-bottom:16px}
+.outcome-desc{font-size:14px;color:var(--sub2);line-height:1.8}
+
+/* 원형 차트 차오르기 애니메이션 */
+.chart-progress{stroke-dashoffset:377;transition:stroke-dashoffset 1.8s ease-out}
+.chart-progress.chart-filled{stroke-dashoffset:attr(data-target)}
+
+/* ── 왜 노페일 ── */
+.why-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:28px;margin-bottom:16px;transition:all .25s;
+}
+.why-card:hover{border-color:rgba(174,32,210,.3)}
+.why-card h3{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--main)}
+.why-card p{font-size:14px;color:var(--sub2);line-height:1.7}
+
+/* ── 플랜 라벨 ── */
+.plan-block{margin-bottom:48px}
+.plan-block:last-child{margin-bottom:0}
+.plan-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:700;color:var(--sub1);
+  letter-spacing:.05em;margin-bottom:16px;
+}
+.plan-label .plan-tag{
+  font-size:11px;padding:3px 10px;border-radius:999px;
+  border:1px solid var(--main);color:var(--main);font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;
+}
+
+/* ── 가격표 (요금제) ── */
+.price-card.featured{border-color:rgba(174,32,210,.4);background:rgba(174,32,210,.06)}
+
+/* ── 견적 요약 (2-플랜) ── */
+.estimate-plans{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.estimate-box{
+  background:rgba(174,32,210,.06);border:1px solid rgba(174,32,210,.2);
+  border-radius:16px;padding:28px;
+}
+.estimate-box h3{font-size:16px;font-weight:700;margin-bottom:14px}
+.estimate-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:var(--sub2)}
+.estimate-row.total{font-size:18px;font-weight:800;color:#fff;border-top:2px solid var(--main);padding-top:14px;margin-top:8px}
+
+/* 옵션 카드 (공통) */
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.price-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:28px;text-align:center;position:relative;
+}
+.price-card h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.price-amount{font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
+.price-note{font-size:13px;color:var(--muted);margin-bottom:16px}
+.price-card ul{list-style:none;text-align:left}
+.price-card li{padding:8px 0 8px 20px;font-size:14px;color:var(--sub2);border-top:1px dashed rgba(255,255,255,.08);position:relative}
+.price-card li:first-child{border-top:none}
+.price-card li::before{content:'✓';position:absolute;left:0;color:var(--sub1);font-weight:700}
+
+@media(max-width:768px){
+  .estimate-plans{grid-template-columns:1fr}
+  .options-grid{grid-template-columns:1fr !important}
+}
+
+/* ── 타임라인 (히스토리 스타일) ── */
+.tl-wrap{position:relative;padding:40px 0 0}
+.tl-line-bg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:100%;background:rgba(255,255,255,.08);z-index:1}
+.tl-line-fill{position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:0;background:var(--main);z-index:2;transition:height .05s linear}
+.tl-item{position:relative;display:flex;align-items:flex-start;padding:0 0 48px;z-index:3}
+.tl-item:last-child{padding-bottom:0}
+.tl-left{flex:0 0 calc(50% - 20px);padding-right:40px}
+.tl-dot-wrap{flex:0 0 40px;display:flex;justify-content:center;padding-top:6px;position:relative;z-index:4}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.15);transition:background .4s,box-shadow .4s}
+.tl-dot.tl-active{background:var(--main);box-shadow:0 0 0 4px rgba(174,32,210,.25)}
+.tl-right{flex:0 0 calc(50% - 20px);padding-left:40px}
+.tl-step-num{font-size:12px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:2px;margin:0 0 6px;transition:color .4s}
+.tl-step-num.tl-active{color:var(--main)}
+.tl-step-title{font-size:18px;font-weight:700;color:#fff;margin:0 0 4px;line-height:1.4}
+.tl-step-desc{font-size:14px;color:var(--sub2);margin:0;line-height:1.6}
+/* 홀수: 좌측 빈칸, 우측 콘텐츠 */
+.tl-item .tl-left{visibility:hidden}
+.tl-item .tl-right .tl-content{text-align:left}
+/* 짝수: 좌측 콘텐츠, 우측 빈칸 — 좌우 반전 */
+.tl-item.tl-reverse .tl-left{visibility:visible;order:1}
+.tl-item.tl-reverse .tl-left .tl-content{text-align:right}
+.tl-item.tl-reverse .tl-dot-wrap{order:2}
+.tl-item.tl-reverse .tl-right{visibility:hidden;order:3}
+/* 모바일: 1컬럼 */
+@media(max-width:768px){
+  .tl-line-bg,.tl-line-fill{left:7px;transform:none}
+  .tl-item,.tl-item.tl-reverse{flex-wrap:nowrap}
+  .tl-item .tl-left{display:none}
+  .tl-item.tl-reverse .tl-left{display:block;flex:1;padding-left:20px;padding-right:0;order:2;visibility:visible}
+  .tl-item.tl-reverse .tl-left .tl-content{text-align:left}
+  .tl-item.tl-reverse .tl-right{display:none}
+  .tl-dot-wrap,.tl-item.tl-reverse .tl-dot-wrap{flex:0 0 14px;padding-top:4px;order:1}
+  .tl-right{flex:1;padding-left:20px;padding-right:0;text-align:left;order:2;visibility:visible}
+}
+
+/* ── 반응형 ── */
+@media(max-width:960px){
+  .hero h1{font-size:36px}
+  .section-title{font-size:30px}
+  .ceo-grid{grid-template-columns:1fr}
+  .ceo-photo{height:400px;border-radius:16px 16px 0 0;background-position:center top}
+  .ceo-photo::after{border-radius:16px 16px 0 0}
+  .ceo-text{padding:24px}
+  .outcome-card{grid-template-columns:1fr}
+  .sm-preview{position:relative}
+}
+@media(max-width:640px){
+  .hero h1{font-size:28px}
+  .section{padding:80px 0}
+  .section-title{font-size:24px}
+  .card-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+}
+
+
+/* ── 플랜 라벨 ── */
+.plan-block{margin-bottom:48px}
+.plan-block:last-child{margin-bottom:0}
+.plan-label{font-size:14px;font-weight:700;color:var(--sub1);letter-spacing:.05em;margin-bottom:8px}
+.plan-label .plan-tag{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--main);color:var(--main);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.plan-sub{font-size:14px;font-weight:600;color:var(--sub1);margin-bottom:4px}
+.plan-sub.plan-desc{font-size:13px;color:var(--muted);font-weight:400;margin-bottom:16px}
+/* ── 요금제 ── */
+.price-card.featured{border-color:rgba(174,32,210,.4);background:rgba(174,32,210,.06)}
+/* ── 견적 2-플랜 ── */
+.estimate-plans{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.estimate-box{background:rgba(174,32,210,.06);border:1px solid rgba(174,32,210,.2);border-radius:16px;padding:28px}
+.estimate-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:var(--sub2)}
+.estimate-row.total{font-size:18px;font-weight:800;color:#fff;border-top:2px solid var(--main);padding-top:14px;margin-top:8px}
+@media(max-width:768px){.estimate-plans{grid-template-columns:1fr}}
+@media(max-width:640px){.options-grid{grid-template-columns:1fr !important}}
+
+/* ── 포트폴리오 그리드 ── */
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+@media(max-width:1023px){.pf-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pf-grid{grid-template-columns:1fr;gap:28px}}
+.pf-card{display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .25s ease}
+.pf-card:hover{transform:translateY(-4px)}
+.pf-thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#151820;border:1px solid rgba(255,255,255,.08);transition:box-shadow .25s ease}
+.pf-card:hover .pf-thumb{box-shadow:0 0 32px rgba(174,32,210,.25)}
+.pf-thumb img,.pf-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
+.pf-thumb video{opacity:0}
+.pf-thumb:hover video{opacity:1}
+.pf-info{display:flex;flex-direction:column;gap:4px}
+.pf-meta{font-size:13px;color:var(--muted)}
+.pf-title{font-size:18px;font-weight:700;color:#fff;margin:0}
+.pf-plan{font-size:13px;color:var(--muted)}
+.pf-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pf-tag{font-size:11px;color:var(--sub1);background:rgba(174,32,210,.08);border:1px solid rgba(174,32,210,.2);padding:4px 10px;border-radius:999px}
+
+</style>
+</head>
+<body>
+
+<!-- ===== 히어로 ===== -->
+<section class="hero" id="top"><div class="container">
+  <span class="hero-tag anim anim-d1">프리미엄 홈페이지 제작</span>
+  <h1 class="anim anim-d2">미입력<br><span>홈페이지 제작 제안서</span></h1>
+  <p class="muted anim anim-d3">노페일 디자인 | 담당자: 양리건 | 사업자번호: 274-26-01707</p>
+  <a href="#s-ceo" class="cta anim anim-d4">제안서 보기 →</a>
+</div></section>
+
+<!-- ===== CEO 소개 ===== -->
+<section class="section" id="s-ceo"><div class="container"><div class="ceo-grid">
+  <div class="ceo-photo anim"></div>
+  <div class="ceo-text">
+    <div class="eyebrow anim anim-d1" style="text-align:left">WHO HE IS</div>
+    <h2 class="section-title anim anim-d2" style="font-size:32px;text-align:left">Meet the CEO of<br>NoFail Design</h2>
+    <p class="anim anim-d3">노페일 디자인은 <strong>실패에서 시작된 회사</strong>입니다.</p>
+    <p class="anim anim-d3">5년 전 사업 실패로 큰 빚을 지게 되었지만, 그 경험에서 "실패하지 않는 방법"을 배웠습니다.</p>
+    <p class="anim anim-d3">그 후 <strong>1,000건이 넘는 프로젝트</strong>와 <strong>2억 원 규모의 광고 집행</strong>을 통해 성과가 나는 디자인의 원칙을 검증했고, <strong>200명이 넘는 디자이너</strong>를 컨설팅하며 성공의 방법론을 다듬어왔습니다.</p>
+    <div class="ceo-credit anim anim-d4">양리건<br><span style="font-size:14px;color:var(--muted)">노페일 디자인</span></div>
+  </div>
+</div></div></section>
+
+<!-- ===== 타겟 고객 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Target Customer</div><h2 class="section-title anim anim-d2">타겟 고객 분석</h2><p class="section-sub anim anim-d3">온라인을 통해 신뢰할 수 있는 기업 정보를 찾고, 비즈니스 파트너십이나 제품/서비스 도입을 검토하는 의사결정권자. 주로 30~50대 기업 실무자 또는 경영진으로, 모바일과 PC를 모두 활용하며 빠르고 명확한 정보 전달을 선호합니다.</p><div class="intent-card anim anim-d3" style="margin-bottom:48px"><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:12px">타겟 고객 특성</h3><ul class="intent-benefits" style="border:none;background:none;padding:0"><li>온라인 검색을 통해 기업 정보를 1차 검증하는 습관</li><li>전문성과 신뢰도를 중시하며, 실적과 인증을 중요하게 평가</li><li>모바일 환경에서도 빠르게 핵심 정보를 파악하려는 성향</li><li>문의 전 충분한 정보 탐색 후 의사결정하는 신중한 태도</li></ul></div><h3 class="anim anim-d3" style="font-size:24px;font-weight:700;text-align:center;margin-bottom:32px">미입력의 고객들이 겪는 불편함</h3><div class="card-grid"><div class="card anim anim-d3"><div class="num">01</div><h3>기업 신뢰도 판단의 어려움</h3><p>홈페이지가 없거나 오래된 경우, 해당 기업이 실제로 운영 중인지, 안정적인지 판단하기 어렵습니다.</p></div><div class="card anim anim-d4"><div class="num">02</div><h3>필요한 정보를 찾기 어려움</h3><p>복잡한 메뉴 구조나 부실한 콘텐츠로 인해 원하는 제품/서비스 정보, 연락처, 실적 등을 빠르게 찾지 못합니다.</p></div><div class="card anim anim-d5"><div class="num">03</div><h3>모바일 환경에서의 불편함</h3><p>PC 전용으로 제작된 홈페이지는 모바일에서 글자가 작고 버튼을 누르기 어려워 이탈률이 높습니다.</p></div><div class="card anim anim-d5"><div class="num">04</div><h3>문의 경로의 부재</h3><p>연락처만 나열되어 있고 온라인 문의 폼이나 카카오톡 채널 등 즉시 소통할 수 있는 경로가 없어 불편합니다.</p></div></div></div></section>
+
+<!-- ===== 문제점 (리뉴얼만) ===== -->
+
+
+<!-- ===== 개선방안 (리뉴얼) 또는 제작전략 (신규) ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Strategy</div><h2 class="section-title anim anim-d2">신뢰와 전문성을 전달하고, 비즈니스 문의 전환을 극대화하는 회사홈페이지</h2><p class="section-sub anim anim-d3">온라인에서 기업의 첫인상은 홈페이지에서 결정됩니다. 방문자가 3초 안에 '이 회사는 믿을 만하다'고 느끼도록 깔끔한 디자인과 명확한 정보 구조를 설계하고, 모바일 환경에서도 불편함 없이 핵심 정보를 전달합니다. 동시에 문의하기, 자료 다운로드 등 전환 경로를 최적화하여 단순 방문을 비즈니스 기회로 연결합니다.</p><div class="card-grid"><div class="card anim anim-d3"><div class="num">01</div><h3>신뢰 구축 중심 설계</h3><p>CEO 인사말, 회사 연혁, 인증 및 수상 내역, 언론 보도 등을 체계적으로 배치하여 방문자가 안심하고 비즈니스를 논의할 수 있는 신뢰감을 형성합니다.</p><ul><li>메인 페이지에 핵심 강점을 숫자로 시각화 (예: 누적 고객사 500+, 업력 15년)</li><li>고객사 로고 배치로 레퍼런스 강조</li><li>인증서 및 언론 보도 섹션으로 공신력 확보</li></ul></div><div class="card anim anim-d4"><div class="num">02</div><h3>명확한 정보 전달</h3><p>복잡한 메뉴 구조를 피하고, 방문자가 원하는 정보를 2클릭 이내에 찾을 수 있도록 직관적인 GNB와 페이지 구성을 설계합니다.</p><ul><li>회사소개, 사업분야, 고객지원, 홍보센터, 문의하기 5개 대메뉴로 단순화</li><li>각 페이지마다 핵심 메시지를 상단에 배치하고, 세부 내용은 스크롤로 전개</li><li>모바일에서는 햄버거 메뉴와 플로팅 버튼으로 접근성 강화</li></ul></div><div class="card anim anim-d5"><div class="num">03</div><h3>전환 경로 최적화</h3><p>방문자가 정보를 탐색한 후 자연스럽게 문의로 이어지도록 CTA 버튼, 문의 폼, 카카오톡 채널 등을 전략적으로 배치합니다.</p><ul><li>메인 페이지 히어로 섹션에 '무료 상담 신청' CTA 배치</li><li>사업 분야 소개 하단에 '관련 문의하기' 버튼 삽입</li><li>모바일 플로팅 버튼으로 전화, 카카오톡, 문의 폼 즉시 접근 가능</li><li>문의 폼은 최소 필드(이름, 연락처, 내용)로 구성하여 이탈 방지</li></ul></div><div class="card anim anim-d5"><div class="num">04</div><h3>모바일 최적화</h3><p>전체 방문자의 60% 이상이 모바일로 유입되는 현실을 반영하여, 모바일 환경에서도 PC와 동일한 사용자 경험을 제공합니다.</p><ul><li>반응형 디자인으로 모든 디바이스 대응</li><li>터치 영역 최소 44x44px 확보로 오작동 방지</li><li>이미지 최적화 및 CDN 적용으로 3초 이내 로딩 속도 보장</li></ul></div></div></div></section>
+
+<!-- ===== 사이트맵 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Sitemap</div><h2 class="section-title anim anim-d2">사이트맵</h2><p class="section-sub anim anim-d3">두 가지 플랜으로 제안드립니다</p><div class="plan-block anim anim-d3"><div class="plan-label"><span class="plan-tag">Light</span></div><div class="plan-sub">핵심 페이지만 구성하여 빠르게 온라인 존재감을 확보하는 기본 플랜</div><div class="plan-sub plan-desc">· 디자인 4p + 게시판 6p = 총 10페이지</div><div class="sm-preview"><div class="sm-gnb"><div class="sm-logo">미입력</div><nav class="sm-nav"><div class="sm-nav-group"><span class="sm-nav-item sm-active">회사소개</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">회사소개</span><span class="sm-dropdown-link">오시는 길</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">사업분야</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">사업 영역 소개</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">고객지원</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">공지사항</span><span class="sm-dropdown-link">자료실</span><span class="sm-dropdown-link">FAQ</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">홍보센터</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">보도자료</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">문의하기</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">온라인 문의</span><span class="sm-dropdown-link">제휴 문의</span></div></div></div></nav><button class="sm-hamburger" onclick="document.getElementById('sm-fm-light').classList.add('sm-open');this.closest('.sm-preview').classList.add('sm-menu-open')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 18" fill="none"><rect width="24" height="2" rx="1" fill="white"/><rect x="8" y="8" width="16" height="2" rx="1" fill="white"/><rect x="4" y="16" width="20" height="2" rx="1" fill="white"/></svg></button></div><div class="sm-body"><p class="sm-body-title">미입력</p><p class="sm-body-sub sm-body-desktop">사이트맵 미리보기 · 메뉴에 마우스를 올려보세요<span class="sm-badge">10p</span></p><p class="sm-body-sub sm-body-mobile">왼쪽 상단 ☰ 을 클릭해서 메뉴를 확인해보세요<span class="sm-badge">10p</span></p></div><div class="sm-fullmenu" id="sm-fm-light"><div class="sm-fm-header"><span class="sm-fm-title">MENU</span><button class="sm-fm-close" onclick="document.getElementById('sm-fm-light').classList.remove('sm-open');document.getElementById('sm-fm-light').closest('.sm-preview').classList.remove('sm-menu-open')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><line x1="2" y1="2" x2="22" y2="22" stroke="white" stroke-width="2"/><line x1="22" y1="2" x2="2" y2="22" stroke="white" stroke-width="2"/></svg></button></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>회사소개</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>회사소개</li><li>오시는 길</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>사업분야</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>사업 영역 소개</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>고객지원</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>공지사항</li><li>자료실</li><li>FAQ</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>홍보센터</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>보도자료</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>문의하기</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>온라인 문의</li><li>제휴 문의</li></ul></div></div></div></div><div class="plan-block anim anim-d4"><div class="plan-label"><span class="plan-tag">Premium</span></div><div class="plan-sub">회사의 모든 정보를 체계적으로 전달하고 신뢰도를 극대화하는 풀 구성 플랜</div><div class="plan-sub plan-desc">· 디자인 6p + 게시판 7p = 총 13페이지</div><div class="sm-preview"><div class="sm-gnb"><div class="sm-logo">미입력</div><nav class="sm-nav"><div class="sm-nav-group"><span class="sm-nav-item sm-active">회사소개</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">CEO 인사말</span><span class="sm-dropdown-link">회사 연혁</span><span class="sm-dropdown-link">조직도</span><span class="sm-dropdown-link">오시는 길</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">사업분야</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">사업 영역 통합 소개</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">고객지원</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">공지사항</span><span class="sm-dropdown-link">자료실</span><span class="sm-dropdown-link">FAQ</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">홍보센터</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">보도자료</span><span class="sm-dropdown-link">미디어</span><span class="sm-dropdown-link">인증 및 수상</span></div></div></div><div class="sm-nav-group"><span class="sm-nav-item">문의하기</span><div class="sm-dropdown"><div class="sm-dropdown-box"><span class="sm-dropdown-link">온라인 문의</span><span class="sm-dropdown-link">제휴 문의</span><span class="sm-dropdown-link">채용 문의</span></div></div></div></nav><button class="sm-hamburger" onclick="document.getElementById('sm-fm-premium').classList.add('sm-open');this.closest('.sm-preview').classList.add('sm-menu-open')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 18" fill="none"><rect width="24" height="2" rx="1" fill="white"/><rect x="8" y="8" width="16" height="2" rx="1" fill="white"/><rect x="4" y="16" width="20" height="2" rx="1" fill="white"/></svg></button></div><div class="sm-body"><p class="sm-body-title">미입력</p><p class="sm-body-sub sm-body-desktop">사이트맵 미리보기 · 메뉴에 마우스를 올려보세요<span class="sm-badge">13p</span></p><p class="sm-body-sub sm-body-mobile">왼쪽 상단 ☰ 을 클릭해서 메뉴를 확인해보세요<span class="sm-badge">13p</span></p></div><div class="sm-fullmenu" id="sm-fm-premium"><div class="sm-fm-header"><span class="sm-fm-title">MENU</span><button class="sm-fm-close" onclick="document.getElementById('sm-fm-premium').classList.remove('sm-open');document.getElementById('sm-fm-premium').closest('.sm-preview').classList.remove('sm-menu-open')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><line x1="2" y1="2" x2="22" y2="22" stroke="white" stroke-width="2"/><line x1="22" y1="2" x2="2" y2="22" stroke="white" stroke-width="2"/></svg></button></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>회사소개</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>CEO 인사말</li><li>회사 연혁</li><li>조직도</li><li>오시는 길</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>사업분야</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>사업 영역 통합 소개</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>고객지원</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>공지사항</li><li>자료실</li><li>FAQ</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>홍보센터</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>보도자료</li><li>미디어</li><li>인증 및 수상</li></ul></div><div class="sm-acc-item" onclick="this.classList.toggle('sm-open')"><button class="sm-acc-btn"><span>문의하기</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none"><line x1="0.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/><line x1="11.5" y1="0.5" x2="6" y2="6" stroke="white" stroke-width="1.5"/></svg></button><ul class="sm-acc-sub"><li>온라인 문의</li><li>제휴 문의</li><li>채용 문의</li></ul></div></div></div></div></div></section>
+
+<!-- ===== 기획의도 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Page Intentions</div><h2 class="section-title anim anim-d2">메뉴별 기획의도</h2><p class="section-sub anim anim-d3">왜 이렇게 구성했는지, 어떤 효과가 있는지</p><div class="intent-card anim anim-d3"><div class="num">01</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">메인 (홈)</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">메인 페이지는 방문자가 가장 먼저 마주하는 페이지로, 회사의 핵심 가치와 신뢰도를 3초 안에 전달해야 합니다. 히어로 영상 또는 이미지로 회사의 비전을 시각화하고, 주요 사업 분야 3종을 카드 형태로 소개하며, 인증마크 배너와 최근 공지사항 3건을 배치합니다. 하단에는 '무료 상담 신청' CTA 버튼을 크게 배치하여 즉시 문의로 연결합니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>첫 방문자에게 전문성과 신뢰감을 즉시 전달</li><li>핵심 사업 분야를 한눈에 파악 가능</li><li>CTA 버튼을 통해 문의 전환율 극대화</li></ul></div></div><div class="intent-card anim anim-d3"><div class="num">02</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">CEO 인사말</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">CEO의 얼굴과 메시지를 통해 회사의 경영 철학과 비전을 전달하는 페이지입니다. CEO 프로필 사진과 약력, 경영 철학, 고객과 파트너에게 전하는 메시지, 서명 이미지가 포함됩니다. 이를 통해 방문자는 '이 회사는 누가 이끌고 있는가'를 명확히 알 수 있으며, 신뢰도가 한층 높아집니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>경영진의 리더십과 회사 비전을 직접 전달</li><li>인간적인 신뢰감 형성으로 B2B 파트너십 유도</li><li>투명한 경영 이미지 구축</li></ul></div></div><div class="intent-card anim anim-d3"><div class="num">03</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">회사 연혁</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">회사의 성장 과정을 타임라인 형식으로 시각화하여 안정성과 지속 가능성을 입증하는 페이지입니다. 주요 마일스톤(설립, 인증 획득, 매출 달성, 해외 진출 등)을 연도별로 정리하고, 성장 그래프(매출, 인원 등)를 함께 배치합니다. 방문자는 이 페이지를 통해 '이 회사는 오래 지속될 것'이라는 확신을 얻습니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>회사의 역사와 성장 과정을 한눈에 파악</li><li>안정적인 기업 이미지로 신뢰도 강화</li><li>투자자 및 파트너사에게 설득력 있는 자료 제공</li></ul></div></div><div class="intent-card anim anim-d3"><div class="num">04</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">사업 영역 통합 소개</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">회사의 핵심 비즈니스를 구체적으로 설명하는 가장 중요한 페이지입니다. 사업 영역 1, 2, 3을 각각 섹션으로 나누어 특징, 강점, 실적, 관련 이미지를 배치하고, 각 섹션 하단에 '관련 문의하기' CTA 버튼을 삽입합니다. 방문자는 이 페이지에서 '우리 회사에 필요한 서비스가 있는가'를 판단하고, 즉시 문의로 전환됩니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>핵심 비즈니스 가치를 명확히 전달</li><li>각 사업 분야별 문의 전환 유도</li><li>실적과 강점 강조로 경쟁사 대비 우위 확보</li></ul></div></div><div class="intent-card anim anim-d3"><div class="num">05</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">오시는 길</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">오프라인 방문을 고려하는 고객을 위한 필수 페이지입니다. 카카오맵 또는 네이버맵 API를 연동하여 지도를 표시하고, 주소, 전화번호, 대중교통 안내, 주차 안내를 명확히 기재합니다. 특히 B2B 고객은 방문 전 이 페이지를 반드시 확인하므로, 정확한 정보 제공이 중요합니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>오프라인 방문 고객의 편의성 극대화</li><li>정확한 위치 정보로 미팅 약속 성사율 향상</li><li>지도 API 연동으로 신뢰도 강화</li></ul></div></div><div class="intent-card anim anim-d3"><div class="num">06</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">인증 및 수상</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">회사가 보유한 인증서, 특허, 수상 내역을 시각적으로 배치하여 공신력을 강화하는 페이지입니다. ISO 인증, 벤처기업 인증, 정부 과제 선정, 업계 수상 등을 이미지와 함께 나열하고, 각 인증의 의미를 간단히 설명합니다. 방문자는 이 페이지를 통해 '이 회사는 검증된 기업이다'라는 확신을 얻습니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>공신력 있는 인증으로 신뢰도 극대화</li><li>경쟁사 대비 차별화 요소 강조</li><li>B2B 파트너십 및 입찰 시 유리한 자료 제공</li></ul></div></div><div class="intent-card anim anim-d3"><div class="num">07</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">온라인 문의</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">Primary 전환 목표인 비즈니스 리드 획득을 위한 핵심 페이지입니다. 문의 유형 선택(일반 문의, 제휴 문의, 채용 문의 등), 이름, 연락처, 이메일, 제목, 내용 입력 폼을 배치하고, 개인정보 수집 동의 체크박스를 포함합니다. 제출 완료 시 자동 응답 메일을 발송하여 고객에게 안심감을 제공합니다. 폼 필드는 최소화하여 이탈률을 낮춥니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>24시간 언제든지 문의 접수 가능</li><li>문의 유형별 분류로 내부 업무 효율화</li><li>자동 응답 메일로 고객 만족도 향상</li></ul></div></div><div class="intent-card anim anim-d3"><div class="num">08</div><h3 style="font-size:20px;font-weight:700;color:var(--main);margin-bottom:4px">자료실</h3><p class="intent-q">왜 이 페이지가 필요한가요?</p><p class="intent-a">회사 소개서, 제품 카탈로그, 기술 자료 등을 다운로드할 수 있는 페이지입니다. 게시판 리스트 형태로 제목, 파일명, 다운로드 버튼을 배치하고, 카테고리 필터 기능을 제공합니다. 다운로드 시 간단한 정보 입력(이름, 이메일)을 요청하여 리드를 확보하고, 다운로드 완료 페이지에서 뉴스레터 구독을 유도합니다.</p><div class="intent-benefits"><p style="font-size:14px;font-weight:600;margin-bottom:10px">이렇게 하면 뭐가 좋아지나요?</p><ul><li>고객이 필요한 자료를 즉시 확보 가능</li><li>다운로드 정보 수집으로 잠재 고객 DB 구축</li><li>뉴스레터 구독 유도로 장기 관계 형성</li></ul></div></div></div></section>
+
+<!-- ===== 기대효과 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Expected Results</div><h2 class="section-title anim anim-d2">기대효과</h2><div class="outcome-card anim anim-d3"><div><div class="outcome-metric">+150%</div><div class="outcome-label">온라인 문의 증가율</div><p class="outcome-desc">명확한 CTA 버튼 배치, 모바일 플로팅 버튼, 최소화된 문의 폼으로 문의 전환율이 기존 대비 150% 이상 증가할 것으로 예상됩니다.</p></div><div style="text-align:center"><svg width="160" height="160" viewBox="0 0 160 160" style="transform:rotate(-90deg)"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="10"/><circle class="chart-progress" cx="80" cy="80" r="60" fill="none" stroke="#AE20D2" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" data-target="132"/></svg></div></div><div class="outcome-card anim anim-d3"><div><div class="outcome-metric">-40%</div><div class="outcome-label">모바일 이탈률 감소</div><p class="outcome-desc">반응형 디자인과 3초 이내 로딩 속도 보장으로 모바일 이탈률이 40% 감소하여, 더 많은 방문자가 페이지를 끝까지 탐색합니다.</p></div><div style="text-align:center"><svg width="160" height="160" viewBox="0 0 160 160" style="transform:rotate(-90deg)"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="10"/><circle class="chart-progress" cx="80" cy="80" r="60" fill="none" stroke="#AE20D2" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" data-target="113"/></svg></div></div><div class="outcome-card anim anim-d3"><div><div class="outcome-metric">+2분 30초</div><div class="outcome-label">평균 체류 시간 증가</div><p class="outcome-desc">직관적인 메뉴 구조와 흥미로운 콘텐츠 배치로 방문자가 더 오래 머물며 정보를 탐색하게 됩니다.</p></div><div style="text-align:center"><svg width="160" height="160" viewBox="0 0 160 160" style="transform:rotate(-90deg)"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="10"/><circle class="chart-progress" cx="80" cy="80" r="60" fill="none" stroke="#AE20D2" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" data-target="170"/></svg></div></div><div class="outcome-card anim anim-d3"><div><div class="outcome-metric">80점</div><div class="outcome-label">신뢰도 점수</div><p class="outcome-desc">CEO 인사말, 회사 연혁, 인증 및 수상, 언론 보도 등 신뢰 요소를 체계적으로 배치하여 방문자의 신뢰도가 크게 향상됩니다.</p></div><div style="text-align:center"><svg width="160" height="160" viewBox="0 0 160 160" style="transform:rotate(-90deg)"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="10"/><circle class="chart-progress" cx="80" cy="80" r="60" fill="none" stroke="#AE20D2" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" data-target="75"/></svg></div></div><div class="outcome-card anim anim-d3"><div><div class="outcome-metric">+120%</div><div class="outcome-label">자료 다운로드 전환율</div><p class="outcome-desc">자료실 페이지 최적화와 다운로드 유도 CTA 배치로 자료 다운로드 건수가 120% 증가하며, 잠재 고객 DB가 확보됩니다.</p></div><div style="text-align:center"><svg width="160" height="160" viewBox="0 0 160 160" style="transform:rotate(-90deg)"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="10"/><circle class="chart-progress" cx="80" cy="80" r="60" fill="none" stroke="#AE20D2" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" data-target="207"/></svg></div></div></div></section>
+
+<!-- ===== 왜 노페일 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Why NoFail Design</div><h2 class="section-title anim anim-d2">왜 노페일디자인인가</h2><div class="why-card anim anim-d3"><h3>전환율 중심 설계 철학</h3><p>노페일디자인은 단순히 예쁜 홈페이지를 만드는 것이 아니라, 비즈니스 목표 달성을 최우선으로 합니다. 모든 페이지와 섹션은 '방문자를 고객으로 전환'하기 위해 설계됩니다.</p></div><div class="why-card anim anim-d4"><h3>데이터 기반 맞춤형 제안</h3><p>상담 내용 구조화, 비즈니스 모델 분석, 시장 환경 분석을 거쳐 고객사에 최적화된 사이트맵과 전략을 제시합니다. 일반론이 아닌, 고객사만의 차별화된 홈페이지를 만듭니다.</p></div><div class="why-card anim anim-d5"><h3>체계적인 프로세스</h3><p>상담부터 제안, 제작, 런칭까지 자동화된 파이프라인으로 관리되어 일정 지연이나 커뮤니케이션 오류가 최소화됩니다. 고객은 안심하고 프로젝트를 맡길 수 있습니다.</p></div><div class="why-card anim anim-d5"><h3>모바일 최적화 전문성</h3><p>전체 방문자의 60% 이상이 모바일로 유입되는 현실을 반영하여, 모든 홈페이지는 모바일 환경에서도 완벽하게 작동하도록 설계됩니다.</p></div><div class="why-card anim anim-d5"><h3>SEO 및 성과 측정 기본 제공</h3><p>Google Analytics 연동, 메타태그 최적화, sitemap.xml 생성 등 SEO 기본 설정을 모든 프로젝트에 포함하여, 제작 후에도 지속적인 성과 개선이 가능합니다.</p></div><div class="why-card anim anim-d5"><h3>투명한 견적과 합리적인 가격</h3><p>페이지 수, 기능별로 명확히 구분된 견적을 제시하며, 숨겨진 비용이 없습니다. 고객은 예산 범위 내에서 최적의 플랜을 선택할 수 있습니다.</p></div></div></section>
+
+<!-- ===== 요금제 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Pricing</div><h2 class="section-title anim anim-d2">요금제</h2><p class="section-sub anim anim-d3">프로젝트 유형에 맞는 최적의 플랜을 제안합니다</p><div class="options-grid" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:24px"><div class="price-card featured anim anim-d3"><h3>회사홈페이지</h3><div class="price-amount">420만원</div><div class="price-note">부가세 별도 · 제작 기간 총 4주</div><ul><li>기획부터 디자인까지</li><li>기본 10p 포함 (1p당 최대 5섹션)</li><li>디자인 페이지 추가 시 30만원/p</li><li>게시판·입력폼 추가 시 15만원/p</li><li>수정 횟수 무제한</li></ul></div><div class="price-card anim anim-d4"><h3>옵션1. AI컨텐츠 생성</h3><div class="price-amount">150만원</div><div class="price-note">부가세 별도</div><ul><li>AI브랜드 광고 영상 1개</li><li>AI이미지 컨텐츠 20개</li></ul></div><div class="price-card anim anim-d5"><h3>옵션2. 외국어 버전</h3><div class="price-amount">제작비의 20%</div><div class="price-note">1개 언어당 · 부가세 별도</div><ul><li>국문 기본 · 필요 언어만 선택</li></ul></div></div></div></section>
+
+<!-- ===== 제작 비용 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Estimate</div><h2 class="section-title anim anim-d2">미입력의 제작 비용</h2><p class="section-sub anim anim-d3">사이트맵 구성에 따른 맞춤 견적입니다</p><div class="estimate-plans anim anim-d4"><div class="estimate-box"><div style="margin-bottom:14px"><div style="margin-bottom:8px"><span style="font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--main);color:var(--main);font-weight:600;text-transform:uppercase;letter-spacing:.1em">Light</span></div><h3 style="font-size:16px;font-weight:700;margin:0">핵심 페이지만 구성하여 빠르게 온라인 존재감을 확보하는 기본 플랜</h3></div><div style="font-size:13px;color:var(--muted);margin-bottom:12px">디자인 4p + 게시판 6p = 총 10페이지</div><div class="estimate-row"><span>기본 제작비 (회사홈페이지 10p)</span><span>420만원</span></div><div class="estimate-row total"><span>총 견적</span><span>420만원 (부가세별도)</span></div></div><div class="estimate-box"><div style="margin-bottom:14px"><div style="margin-bottom:8px"><span style="font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--main);color:var(--main);font-weight:600;text-transform:uppercase;letter-spacing:.1em">Premium</span></div><h3 style="font-size:16px;font-weight:700;margin:0">회사의 모든 정보를 체계적으로 전달하고 신뢰도를 극대화하는 풀 구성 플랜</h3></div><div style="font-size:13px;color:var(--muted);margin-bottom:12px">디자인 6p + 게시판 7p = 총 13페이지</div><div class="estimate-row"><span>기본 제작비 (회사홈페이지 10p)</span><span>420만원</span></div><div class="estimate-row"><span>디자인 페이지 추가 (1p x 30만원)</span><span>30만원</span></div><div class="estimate-row"><span>게시판 페이지 추가 (2p x 15만원)</span><span>30만원</span></div><div class="estimate-row total"><span>총 견적</span><span>480만원 (부가세별도)</span></div></div></div></div></section>
+
+<!-- ===== 제작 범위 ===== -->
+<section class="section"><div class="container"><div class="eyebrow anim anim-d1">Scope of Work</div><h2 class="section-title anim anim-d2">제작 범위</h2><p class="section-sub anim anim-d3">제작 상세 내용</p><div class="intent-card anim anim-d3"><ul class="intent-benefits" style="border:none;background:none;padding:0"><li>홈페이지 기획</li><li>홈페이지 디자인</li><li>반응형 웹(PC+M) 제작 : 디자인으로 진행시 디자인파일만 제공</li><li>제작 완료 후 작업 범위 오류시 무상AS</li><li>동적 웹 디자인 효과/레이아웃을 위한 코딩 작업 포함</li><li>유료 라이선스 이미지 활용, 편집 및 영구 사용</li><li>최상위 버전 보안 SSL 연동</li><li>SEO 포털사이트 검색 노출 최적화 - 네이버 검색 노출 - 구글 검색 노출</li><li>실시간 상담 : 카카오 채널 / 카카오 오픈채팅방 / 채널톡 / 네이버 톡톡</li><li>입력폼 연동 : 상담, 제휴 등의 신청</li><li>관리자페이지 &amp; 디자인편집기 포함</li><li>도메인 연결</li><li>고객 반응 알림(이메일/카카오 채널/문자) 기능 제공(선택)</li></ul></div></div></section>
+
+<!-- ===== 타임라인 ===== -->
+<!-- ===== 타임라인 ===== -->
+<section class="section" id="s10">
+  <div class="container">
+    <div class="eyebrow anim anim-d1">Timeline</div>
+    <h2 class="section-title anim anim-d2">제작 타임라인</h2>
+    <p class="section-sub anim anim-d3">상담부터 런칭까지, 약 4주간의 여정</p>
+
+    <div class="tl-wrap">
+      <div class="tl-line-bg"></div>
+      <div class="tl-line-fill" id="tl-fill"></div>
+
+      <!-- STEP 1: 우측 -->
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-content"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 01</p>
+          <p class="tl-step-title">상담</p>
+          <p class="tl-step-desc">프로젝트 목표와 요구사항을 파악합니다</p>
+        </div></div>
+      </div>
+
+      <!-- STEP 2: 좌측 -->
+      <div class="tl-item tl-reverse">
+        <div class="tl-left"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 02</p>
+          <p class="tl-step-title">계약금</p>
+          <p class="tl-step-desc">계약 체결 후 착수금 입금</p>
+        </div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content"></div></div>
+      </div>
+
+      <!-- STEP 3: 우측 -->
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-content"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 03</p>
+          <p class="tl-step-title">기획</p>
+          <p class="tl-step-desc">사이트맵 · 와이어프레임 · 콘텐츠 기획</p>
+        </div></div>
+      </div>
+
+      <!-- STEP 4: 좌측 -->
+      <div class="tl-item tl-reverse">
+        <div class="tl-left"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 04</p>
+          <p class="tl-step-title">컨펌</p>
+          <p class="tl-step-desc">기획안 리뷰 및 최종 확인</p>
+        </div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content"></div></div>
+      </div>
+
+      <!-- STEP 5: 우측 -->
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-content"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 05</p>
+          <p class="tl-step-title">중도금</p>
+          <p class="tl-step-desc">디자인 착수 전 중도금 입금</p>
+        </div></div>
+      </div>
+
+      <!-- STEP 6: 좌측 -->
+      <div class="tl-item tl-reverse">
+        <div class="tl-left"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 06</p>
+          <p class="tl-step-title">디자인</p>
+          <p class="tl-step-desc">시안 제작 · 수정 무제한 · 최종 확정</p>
+        </div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content"></div></div>
+      </div>
+
+      <!-- STEP 7: 우측 -->
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-content"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 07</p>
+          <p class="tl-step-title">개발</p>
+          <p class="tl-step-desc">반응형 코딩 · 기능 구현 · QA 테스트</p>
+        </div></div>
+      </div>
+
+      <!-- STEP 8: 좌측 -->
+      <div class="tl-item tl-reverse">
+        <div class="tl-left"><div class="tl-content">
+          <p class="tl-step-num" data-tl-color>STEP 08</p>
+          <p class="tl-step-title">런칭</p>
+          <p class="tl-step-desc">도메인 연결 · SSL · 검색 노출 세팅 완료</p>
+        </div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot" data-tl-dot></div></div>
+        <div class="tl-right"><div class="tl-content"></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 타임라인 스크롤 게이지 스크립트 -->
+<script>
+(function(){
+  var wrap = document.querySelector('.tl-wrap');
+  var fill = document.getElementById('tl-fill');
+  var dots = document.querySelectorAll('[data-tl-dot]');
+  var colors = document.querySelectorAll('[data-tl-color]');
+  if(!wrap || !fill) return;
+
+  function onScroll(){
+    var rect = wrap.getBoundingClientRect();
+    var trigger = window.innerHeight * 0.6;
+    var h = Math.max(0, Math.min(trigger - rect.top, rect.height));
+    fill.style.height = h + 'px';
+
+    var items = wrap.querySelectorAll('.tl-item');
+    items.forEach(function(item, i){
+      var r = item.getBoundingClientRect();
+      var center = r.top + 6;
+      if(center < trigger){
+        if(dots[i]) dots[i].classList.add('tl-active');
+        item.querySelectorAll('[data-tl-color]').forEach(function(el){ el.classList.add('tl-active'); });
+      } else {
+        if(dots[i]) dots[i].classList.remove('tl-active');
+        item.querySelectorAll('[data-tl-color]').forEach(function(el){ el.classList.remove('tl-active'); });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  setTimeout(onScroll, 200);
+})();
+</script>
+
+<!-- ===== 포트폴리오 ===== -->
+<section class="section" id="s-portfolio">
+  <div class="container">
+    <div class="eyebrow anim anim-d1">Portfolio</div>
+    <h2 class="section-title anim anim-d2">홈페이지 포트폴리오</h2>
+    <p class="section-sub anim anim-d3">카드를 클릭하면 실제 사이트로 이동합니다.</p>
+    <div class="pf-grid" id="portfolio-grid">
+      <article class="pf-card" onclick="window.open('https://lebonfnb.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/29aba3c7f401b.png" alt="르본" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446887/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">르본</div><div class="pf-plan">회사홈페이지 / 쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://kumbokfood.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/6e356ba78836c.png" alt="금복식품" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">금복식품</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">B2B수출</span></div></div></article><article class="pf-card" onclick="window.open('https://rich-dc.co.kr','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/f59934f9f5ac6.png" alt="리치디바인 컨설팅" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">리치디바인 컨설팅</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">컨설팅</span></div></div></article><article class="pf-card" onclick="window.open('https://dawnwall.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/300e804d06793.png" alt="던월" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446843/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">패션/주얼리</div><div class="pf-title">던월</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://www.e-hcg.com/kor/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/a31af78326e77.png" alt="휴먼 컨설팅" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">휴먼 컨설팅</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">컨설팅</span></div></div></article><article class="pf-card" onclick="window.open('https://windycenter.cafe24.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/15b406d701cf3.png" alt="주식회사윈디" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">주식회사윈디</div><div class="pf-plan">회사홈페이지 / 쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://deljoie.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/5cae51b2c4f07.png" alt="델쥬아" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">델쥬아</div><div class="pf-plan">회사홈페이지</div></div></article><article class="pf-card" onclick="window.open('https://chaering.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/715bbdc920190.png" alt="채링" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118512789/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">패션/주얼리</div><div class="pf-title">채링</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('http://glimpiece.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/7eaf123e27893.png" alt="글림피스" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446823/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">글림피스</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('http://jangwoofnb.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/506df58cafd88.png" alt="장우가든" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446991/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">장우가든</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://www.precisehotels.com/en','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/9422b238e1148.png" alt="precisehotels" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">숙박</div><div class="pf-title">precisehotels</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">예약</span></div></div></article><article class="pf-card" onclick="window.open('https://starville.ninebridges.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/c7c68ae2a9e89.png" alt="스타빌" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">숙박</div><div class="pf-title">스타빌</div><div class="pf-plan">기타협의</div><div class="pf-tags"><span class="pf-tag">예약</span></div></div></article><article class="pf-card" onclick="window.open('https://soowolok.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/76cccd77d5046.png" alt="수오록" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">숙박</div><div class="pf-title">수오록</div><div class="pf-plan">기타협의</div><div class="pf-tags"><span class="pf-tag">예약</span></div></div></article><article class="pf-card" onclick="window.open('https://piefactory.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/d5e97731b481b.png" alt="파이팩토리" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118447008/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">스튜디오</div><div class="pf-title">파이팩토리</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://jungrisin.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/4409fec338b80.png" alt="정리의신" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446998/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">정리의신</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('http://woomong.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/be53bcf9b641c.png" alt="우몽" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446962/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">우몽</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">고객 DB수집</span></div></div></article><article class="pf-card" onclick="window.open('https://pacf.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/01c88b1be9690.png" alt="글로벌평화예술재단" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446817/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">글로벌평화예술재단</div><div class="pf-plan">회사홈페이지</div></div></article><article class="pf-card" onclick="window.open('http://runsign.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/aba6da49da320.png" alt="달려라간판" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446827/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">달려라간판</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://cashflow-korea.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/1d18132c51e28.png" alt="국제캐쉬플로우강사협회" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118518129/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">국제캐쉬플로우강사협회</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('http://uclasslab.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/3bc6d5e303545.png" alt="유클래스랩" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446973/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">유클래스랩</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://pizzamozza.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/a177217d01be0.png" alt="피자모쨤" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118447014/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">피자모쨤</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">고객 DB수집</span></div></div></article><article class="pf-card" onclick="window.open('https://thegreendots.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/f17f41883a19c.png" alt="더그린닷츠" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446833/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">F&B</div><div class="pf-title">더그린닷츠</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://nofaillab.com','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/9be1722e8dff5.png" alt="노페일랩" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118518154/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">일반</div><div class="pf-title">노페일랩</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://keiem.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/b6956f2c1d984.png" alt="케이엠에스테틱" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">뷰티</div><div class="pf-title">케이엠에스테틱</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">고객 DB수집</span></div></div></article><article class="pf-card" onclick="window.open('https://www.unitechcorp.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/6d3803eccd4eb.png" alt="유니테크" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">IT/기술</div><div class="pf-title">유니테크</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">테크</span></div></div></article><article class="pf-card" onclick="window.open('https://awesomewellspalounge.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/68be55cb991ad.png" alt="어썸웰스파라운지" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">뷰티</div><div class="pf-title">어썸웰스파라운지</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">고객 DB수집</span></div></div></article><article class="pf-card" onclick="window.open('http://gyerimdang.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/249e8af9d5945.png" alt="계림당" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446811/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">뷰티</div><div class="pf-title">계림당</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('http://masscliff.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/582400adaaa70.png" alt="매스클리프" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446920/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">뷰티</div><div class="pf-title">매스클리프</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('http://www.crfclinic.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/92fa871c1c92e.png" alt="셀리데이의원" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446936/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">병원</div><div class="pf-title">셀리데이의원</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">피부</span></div></div></article><article class="pf-card" onclick="window.open('http://www.aiveclinic.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/6de823a6774cc.png" alt="에이브의원" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446954/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">병원</div><div class="pf-title">에이브의원</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">피부과</span></div></div></article><article class="pf-card" onclick="window.open('https://marblepsglobal.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/2dba02a729ab1.png" alt="마블성형외과" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446912/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">병원</div><div class="pf-title">마블성형외과</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">성형외</span></div></div></article><article class="pf-card" onclick="window.open('http://www.btq.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/dc4f19d495b7f.png" alt="비티큐의원" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446929/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">병원</div><div class="pf-title">비티큐의원</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">피부과</span></div></div></article><article class="pf-card" onclick="window.open('https://dskdnc.co.kr','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/b8a730ec6a2b5.png" alt="디자인석경디앙씨" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1127025890/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">디자인석경디앙씨</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://www.thinkaboutchu.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/1f7719c52faf1.png" alt="띠어바웧추" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446856/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">띠어바웧추</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://ontail.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/c69b66c11053f.png" alt="온테일" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446958/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">온테일</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://infinite-materials.net/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/7a06b8b4009b6.png" alt="인피니트스페이스" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446986/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">인피니트스페이스</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://zero-to-n.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/e315b9e4d729d.png" alt="제로투엔건축사사무소" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118447001/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">제로투엔건축사사무소</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://seoristudio.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/8f12f2f237a15.png" alt="서리스튜디오" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446934/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">서리스튜디오</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://yeoninteriorstd.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/8e52908729f25.png" alt="연스튜디오" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118547036/rendition/240p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">연스튜디오</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://u4ria.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/cd40b79bf97bf.png" alt="유포리아" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446983/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">IT/기술</div><div class="pf-title">유포리아</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://aestheon.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/178494644f812.png" alt="에스테온" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">에스테틱</div><div class="pf-title">에스테온</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">프리미엄 브랜드</span><span class="pf-tag">가맹문의 구조</span></div></div></article><article class="pf-card" onclick="window.open('https://felicecompany.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/fa578d6ea9421.png" alt="펠리체컴퍼니" loading="lazy"/></div><div class="pf-info"><div class="pf-meta">건축/인테리어</div><div class="pf-title">펠리체컴퍼니</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">고객 DB수집</span><span class="pf-tag">포트폴리오</span></div></div></article><article class="pf-card" onclick="window.open('https://apomederm.com/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/928aa79fcac41.png" alt="아포메덤" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446950/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">뷰티</div><div class="pf-title">아포메덤</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('http://gajirunee.co.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/e3500d4eae829.png" alt="가지런이 교정 치과" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446803/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">병원</div><div class="pf-title">가지런이 교정 치과</div><div class="pf-plan">회사홈페이지</div><div class="pf-tags"><span class="pf-tag">고객 DB수집</span></div></div></article><article class="pf-card" onclick="window.open('https://koratech.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/866ee0c95a1f1.png" alt="코라테크" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118447004/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">IT/기술</div><div class="pf-title">코라테크</div><div class="pf-plan">회사홈페이지</div></div></article><article class="pf-card" onclick="window.open('https://unicosmetic.kr/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/e5ecf93f174d6.png" alt="유니코스메틱" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446968/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">뷰티</div><div class="pf-title">유니코스메틱</div><div class="pf-plan">쇼핑몰</div><div class="pf-tags"><span class="pf-tag">쇼핑 기능</span><span class="pf-tag">결제 기능</span></div></div></article><article class="pf-card" onclick="window.open('https://ktisystem.imweb.me/','_blank')"><div class="pf-thumb"><img src="https://cdn.imweb.me/upload/S202412032ebb4a5517a3b/cdd132c580cb1.png" alt="KTI 시스템" loading="lazy"/><video muted playsinline loop preload="metadata" src="https://player.vimeo.com/progressive_redirect/playback/1118446786/rendition/360p/file.mp4"></video></div><div class="pf-info"><div class="pf-meta">IT/기술</div><div class="pf-title">KTI 시스템</div><div class="pf-plan">회사홈페이지</div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 애니메이션 스크립트 -->
+<script>
+(function(){
+  var els=document.querySelectorAll('.anim');if(!els.length)return;
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');o.unobserve(en.target);}})},{threshold:.05,rootMargin:'0px 0px 50px 0px'});els.forEach(function(el){o.observe(el)})}else{els.forEach(function(el){el.classList.add('visible')})}
+  var charts=document.querySelectorAll('.chart-progress');
+  if(charts.length&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){var el=en.target;el.style.strokeDashoffset=el.getAttribute('data-target')||'300';co.unobserve(el);}})},{threshold:.3});charts.forEach(function(c){co.observe(c)})}
+
+  // 포트폴리오 비디오 hover 재생
+  document.querySelectorAll('.pf-thumb').forEach(function(th){
+    var v=th.querySelector('video');
+    if(!v) return;
+    th.addEventListener('mouseenter',function(){v.play().catch(function(){});});
+    th.addEventListener('mouseleave',function(){v.pause();v.currentTime=0;});
+  });
+})();
+</script>
+</body>
+</html>
